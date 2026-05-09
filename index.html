@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Future of Remote Work — EchoGlobal</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #111110;
+    --ink2: #444442;
+    --muted: #888886;
+    --border: #e2e0db;
+    --bg: #faf9f6;
+    --white: #ffffff;
+    --accent: #2b5c8a;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,249,246,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 clamp(1rem, 5vw, 3rem);
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600; font-size: 15px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--ink);
+  }
+
+
+  /* ── LAYOUT ── */
+  .page { max-width: 1100px; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 3rem); }
+
+  /* ── HERO ── */
+  .hero {
+    width: 100%; aspect-ratio: 21/8;
+    min-height: 220px; max-height: 480px;
+    margin: 40px 0 0;
+    border-radius: 6px; overflow: hidden;
+    position: relative;
+  }
+  .hero img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .6s ease;
+  }
+  .hero:hover img { transform: scale(1.02); }
+  .hero-caption {
+    font-size: 12px; color: var(--muted);
+    margin-top: 8px; margin-bottom: 36px;
+    font-style: italic;
+  }
+
+  /* ── ARTICLE GRID ── */
+  .article-grid {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 60px;
+    align-items: start;
+    padding-bottom: 80px;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tag {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent);
+    background: #e8f0f8;
+    padding: 4px 12px; border-radius: 20px;
+  }
+
+  h1 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 600; line-height: 1.2;
+    color: var(--ink); margin-bottom: 16px;
+  }
+
+  .meta {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    font-size: 13px; color: var(--muted);
+    margin-bottom: 28px; padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .meta .author { font-weight: 500; color: var(--ink); }
+  .meta .dot { color: var(--border); }
+  .meta .badge {
+    background: #e9f7ef; color: #1a7a45;
+    font-size: 10px; font-weight: 600;
+    padding: 2px 9px; border-radius: 20px;
+    letter-spacing: .04em; text-transform: uppercase;
+  }
+
+  /* prose */
+  .prose p {
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(16px, 2vw, 18px);
+    line-height: 1.85; color: var(--ink2);
+    margin-bottom: 22px; font-weight: 400;
+  }
+  .prose h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(18px, 2.5vw, 22px);
+    font-weight: 600; color: var(--ink);
+    margin: 36px 0 14px; line-height: 1.3;
+  }
+  .prose em { font-style: italic; color: var(--ink); }
+
+  /* pull quote */
+  .pull-quote {
+    margin: 32px 0;
+    padding: 20px 24px;
+    border-left: 3px solid var(--accent);
+    background: #f0f5fb;
+    border-radius: 0 6px 6px 0;
+  }
+  .pull-quote p {
+    font-family: 'Lora', serif !important;
+    font-size: clamp(17px, 2.2vw, 21px) !important;
+    line-height: 1.6 !important;
+    color: var(--ink) !important;
+    margin: 0 !important;
+  }
+
+  /* inline image */
+  .inline-img {
+    margin: 32px 0 8px;
+    border-radius: 6px; overflow: hidden;
+  }
+  .inline-img img {
+    width: 100%; display: block;
+    aspect-ratio: 16/6; object-fit: cover;
+    transition: transform .5s ease;
+  }
+  .inline-img:hover img { transform: scale(1.02); }
+  .img-caption {
+    font-size: 12px; color: var(--muted);
+    font-style: italic; margin-bottom: 24px;
+  }
+
+  /* tags footer */
+  .tags-footer {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-top: 36px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .tag-pill {
+    font-size: 12px; padding: 5px 14px;
+    border: 1px solid var(--border); border-radius: 3px;
+    color: var(--muted); cursor: pointer;
+    transition: border-color .2s, color .2s;
+  }
+  .tag-pill:hover { border-color: var(--ink); color: var(--ink); }
+
+  /* ── SIDEBAR ── */
+  .sidebar { position: sticky; top: 72px; }
+
+  .sidebar-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .sidebar-card h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 14px;
+  }
+
+  /* newsletter */
+  .newsletter-card { background: var(--ink); }
+  .newsletter-card h3 { color: rgba(255,255,255,.5); }
+  .newsletter-card p {
+    font-size: 14px; color: rgba(255,255,255,.8);
+    line-height: 1.6; margin-bottom: 16px;
+  }
+  .newsletter-input {
+    width: 100%; padding: 9px 12px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 4px;
+    background: rgba(255,255,255,.08);
+    color: #fff; font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    margin-bottom: 10px; outline: none;
+    transition: border-color .2s;
+  }
+  .newsletter-input::placeholder { color: rgba(255,255,255,.35); }
+  .newsletter-input:focus { border-color: rgba(255,255,255,.5); }
+  .newsletter-btn {
+    width: 100%; padding: 9px;
+    background: #fff; color: var(--ink);
+    border: none; border-radius: 4px;
+    font-size: 13px; font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer; transition: opacity .2s;
+  }
+  .newsletter-btn:hover { opacity: .88; }
+
+  /* related posts */
+  .related-post {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .related-post:last-child { border-bottom: none; padding-bottom: 0; }
+  .related-thumb {
+    width: 56px; height: 42px; flex-shrink: 0;
+    border-radius: 4px; overflow: hidden;
+  }
+  .related-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .related-title {
+    font-size: 13px; font-weight: 500; line-height: 1.4;
+    color: var(--ink); text-decoration: none;
+  }
+  .related-title:hover { color: var(--accent); }
+  .related-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    .article-grid { grid-template-columns: 1fr; gap: 40px; }
+    .sidebar { position: static; }
+  }
+  @media (max-width: 600px) {
+    .hero { aspect-ratio: 16/9; margin-top: 24px; }
+    .hero-caption { margin-bottom: 24px; }
+    .pull-quote { padding: 16px 18px; margin: 24px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">EchoGlobal</span>
+
+</nav>
+
+<div class="page">
+
+  <!-- HERO IMAGE -->
+  <div class="hero">
+    <img
+      src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=1200&q=85&auto=format&fit=crop"
+      alt="Remote work setup with laptop"
+      onerror="this.src='https://picsum.photos/seed/remote2026/1200/460'"
+    >
+  </div>
+  <p class="hero-caption">Photo: A modern remote workspace — the new normal for millions of teams worldwide.</p>
+
+  <!-- ARTICLE GRID -->
+  <div class="article-grid">
+
+    <!-- MAIN -->
+    <main>
+      <div class="tag-row">
+        <span class="tag">Technology</span>
+        <span class="tag">Remote Work</span>
+      </div>
+
+      <h1>Why async-first teams are winning in 2026</h1>
+
+      <div class="meta">
+        <span class="author">Sarah Mitchell</span>
+        <span class="dot">·</span>
+        <span>May 8, 2026</span>
+        <span class="dot">·</span>
+        <span>5 min read</span>
+        <span class="dot">·</span>
+        <span class="badge">New</span>
+      </div>
+
+      <article class="prose">
+        <p>The pandemic reshaped how we think about the office. But 2026 is revealing a deeper shift. It's not just about <em>where</em> we work — it's about <em>when</em>. Async-first companies aren't just adapting. They're outcompeting.</p>
+
+        <div class="pull-quote">
+          <p>"The best teams don't schedule meetings to make decisions. They schedule meetings to celebrate them."</p>
+        </div>
+
+        <h2>What "async-first" actually means</h2>
+
+        <p>An async-first culture treats real-time communication as the exception, not the default. Written documentation and structured threads replace the reflexive video call — freeing deep work time while keeping everyone aligned across time zones.</p>
+
+        <div class="inline-img">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80&auto=format&fit=crop"
+            alt="Team collaborating remotely"
+            onerror="this.src='https://picsum.photos/seed/teamwork26/900/340'"
+          >
+        </div>
+        <p class="img-caption">Teams at companies like GitLab operate across dozens of countries without a single physical office.</p>
+
+        <h2>The measurable impact</h2>
+
+        <p>Studies from distributed teams at GitLab, Automattic, and Basecamp consistently point to the same outcomes: higher focus time, lower meeting fatigue, and a stronger documentation culture that accelerates onboarding by up to 40%.</p>
+
+        <p>The shift isn't painless. It requires discipline, clear writing norms, and a willingness to let go of the "always-on" expectation. But for teams that commit, the gains are compounding.</p>
+
+        <h2>How to make the transition</h2>
+
+        <p>Start small — replace one recurring meeting with a written update. Build your documentation habit before cutting calendar time. The goal isn't fewer meetings at any cost; it's meetings that only happen when real-time presence adds genuine value.</p>
+
+        <div class="tags-footer">
+          <span class="tag-pill">Remote Work</span>
+          <span class="tag-pill">Productivity</span>
+          <span class="tag-pill">Team Culture</span>
+          <span class="tag-pill">2026 Trends</span>
+          <span class="tag-pill">Async</span>
+        </div>
+      </article>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- Newsletter -->
+      <div class="sidebar-card newsletter-card">
+        <h3>Newsletter</h3>
+        <p>Get the best stories delivered to your inbox every week.</p>
+        <input class="newsletter-input" type="email" placeholder="your@email.com">
+        <button class="newsletter-btn">Subscribe</button>
+      </div>
+
+      <!-- Related Posts -->
+      <div class="sidebar-card">
+        <h3>Related Posts</h3>
+
+        <div class="related-post">
+          <div class="related-thumb">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=120&q=70&fit=crop" alt="Office">
+          </div>
+          <div>
+            <a class="related-title" href="#">The rise of the four-day work week</a>
+            <p class="related-date">Apr 22, 2026</p>
+          </div>
+        </div>
+
+        <div class="related-post">
+          <div class="related-thumb">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=120&q=70&fit=crop" alt="Tech">
+          </div>
+          <div>
+            <a class="related-title" href="#">Tools every remote team needs in 2026</a>
+            <p class="related-date">Apr 10, 2026</p>
+          </div>
+        </div>
+
+        <div class="related-post">
+          <div class="related-thumb">
+            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=120&q=70&fit=crop" alt="Meeting">
+          </div>
+          <div>
+            <a class="related-title" href="#">How to run a meeting that people actually want to attend</a>
+            <p class="related-date">Mar 28, 2026</p>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<script>
+
+</script>
+
+</body>
+</html>
